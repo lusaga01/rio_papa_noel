@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cruzar el río con Papá Noel</title>
+<meta name="claude:search" content="Juego de lógica navideño para clase: Papá Noel debe cruzar un río en barca con un reno, un saco de zanahorias y un duende. Los alumnos pulsan los personajes para subirlos a la barca y cruzar. Parecido al acertijo del lobo, la cabra y la col.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#cfe3e6;--ink:#3b2a1f;--panel:#f7fbfb;--snow:#ffffff;--river:#7fb7cf;--river2:#9cc9dd;--accent:#c93f4a;--ok:#2f7d57;--bad:#b3261e;--line:#6b4a35;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13262e;--ink:#f3e9df;--panel:#1d3640;--snow:#e8f1f3;--river:#2d6a85;--river2:#3a7f9c;--accent:#e2606a;--ok:#6fd3a1;--bad:#ff8f87;--line:#c9a68a}}
+:root[data-theme="dark"]{--bg:#13262e;--ink:#f3e9df;--panel:#1d3640;--snow:#e8f1f3;--river:#2d6a85;--river2:#3a7f9c;--accent:#e2606a;--ok:#6fd3a1;--bad:#ff8f87;--line:#c9a68a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;min-height:100%;padding:16px}
+main{max-width:900px;margin:0 auto}
+h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(26px,5vw,38px);margin:0 0 8px;text-align:center}
+.story{background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:14px 18px;font-family:Fraunces,Georgia,serif;font-size:clamp(15px,2.4vw,19px);line-height:1.5;text-align:center;margin-bottom:16px}
+.scene{display:grid;grid-template-columns:1fr 54px 1fr;gap:0;border-radius:14px;overflow:hidden;border:3px solid var(--line);min-height:300px}
+.bank{background:var(--snow);padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.bank h2{margin:0;font-size:15px;font-weight:800}
+.river{background:linear-gradient(var(--river),var(--river2));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;writing-mode:vertical-rl;letter-spacing:6px}
+.boat{width:100%;background:#a4623a;border:3px solid #5c3420;border-radius:6px 6px 50% 50%/6px 6px 40px 40px;padding:8px 6px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;order:-1}
+.boat small{color:#fff;font-size:12px;font-weight:800}
+.chip{width:100%;max-width:190px;font:inherit;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:6px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;min-width:120px}
+.chip .e{font-size:34px;line-height:1}
+.chip:hover:not(:disabled){border-color:var(--accent)}
+.chip:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chip:disabled{opacity:.55;cursor:not-allowed}
+.chip.fixed{cursor:pointer;border-color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 22px;cursor:pointer;background:var(--accent);color:#fff}
+.btn.alt{background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.msg{min-height:56px;border-radius:10px;padding:12px 16px;text-align:center;font-size:17px;background:var(--panel);border:2px solid var(--line)}
+.msg.bad{border-color:var(--bad);color:var(--bad)}
+.msg.good{border-color:var(--ok);color:var(--ok)}
+.count{font-weight:800}
+@media (max-width:640px){body{padding:8px}.bank{padding:6px}.chip{min-width:0;width:100%;flex-direction:column;gap:2px;padding:6px 4px;text-align:center;font-size:13px}.chip .e{font-size:30px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Cruzar el río</h1>
+<p class="story">Papá Noel debe cruzar un río con un reno, un saco de zanahorias y un duende travieso. En su barca solo caben él y uno más. Si deja solos al reno y las zanahorias, el reno se las come. Si deja solos al duende y al reno, el duende le gasta bromas y se enfadan. ¿Cómo los cruzará a todos a la otra orilla?</p>
+
+<div class="scene" aria-label="Escena del río">
+  <section class="bank" id="L"><h2>Orilla de salida</h2></section>
+  <section class="river" aria-hidden="true"><span id="arrow">≈ ≈ ≈</span></section>
+  <section class="bank" id="R"><h2>Otro lado del río</h2></section>
+</div>
+
+<div class="bar">
+  <button class="btn" id="go">Cruzar el río</button>
+  <button class="btn alt" id="undo">Deshacer</button>
+  <button class="btn alt" id="reset">Empezar de nuevo</button>
+  <span>Viajes: <span class="count" id="count">0</span></span>
+</div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+const ITEMS={santa:{e:"🎅",n:"Papá Noel"},reno:{e:"🦌",n:"Reno"},zan:{e:"🥕",n:"Saco de zanahorias"},duende:{e:"🧝",n:"Duende"}};
+const KEYS=["reno","zan","duende"];
+let S,hist;
+function init(){S={side:{reno:"L",zan:"L",duende:"L"},boat:"L",moves:0,over:false};hist=[];say("Pulsa un personaje para subirlo a la barca y otra vez para bajarlo. Pulsa a Papá Noel o el botón para cruzar.");render()}
+function say(t,c){const m=document.getElementById("msg");m.textContent=t;m.className="msg "+(c||"")}
+function inBoat(){return KEYS.find(k=>S.side[k]==="B")||null}
+function chip(k,onclick,dis,fixed){const b=document.createElement("button");b.className="chip"+(fixed?" fixed":"");b.type="button";b.innerHTML='<span class="e">'+ITEMS[k].e+'</span><span>'+ITEMS[k].n+'</span>';b.disabled=!!dis;if(onclick)b.onclick=onclick;if(fixed)b.tabIndex=-1;return b}
+function render(){
+  const c=inBoat();
+  for(const s of ["L","R"]){
+    const el=document.getElementById(s);
+    el.querySelectorAll(".chip").forEach(x=>x.remove());
+    KEYS.forEach(k=>{
+      if(S.side[k]===s){
+        const can=!S.over&&S.boat===s&&!c;
+        el.appendChild(chip(k,()=>toggle(k),!can));
+      }
+    });
+  }
+  document.getElementById("boat")?.remove();
+  const boat=document.createElement("div");boat.id="boat";boat.className="boat";
+  boat.innerHTML="<small>Barca</small>";
+  const sb=chip("santa",()=>cross(),S.over,true);sb.removeAttribute("tabindex");sb.title="Pulsa para cruzar";boat.appendChild(sb);
+  if(c)boat.appendChild(chip(c,()=>toggle(c),S.over));
+  document.getElementById(S.boat).prepend(boat);
+  document.getElementById("arrow").textContent=S.boat==="L"?"≈ cruza ≈ ▶":"◀ cruza ≈ ≈";
+  document.getElementById("go").textContent=S.boat==="L"?"Cruzar a la otra orilla ▶":"◀ Volver a la orilla de salida";
+  document.getElementById("go").disabled=S.over;
+  document.getElementById("undo").disabled=!hist.length;
+  document.getElementById("count").textContent=S.moves;
+}
+function toggle(k){
+  if(S.over)return;
+  if(S.side[k]==="B"){S.side[k]=S.boat;say(ITEMS[k].n+" se queda en esta orilla.")}
+  else if(S.side[k]===S.boat&&!inBoat()){S.side[k]="B";say("Has subido a "+ITEMS[k].n+" a la barca.")}
+  render();
+}
+function danger(){
+  const left=S.boat==="L"?"R":"L"; // orilla que acaba de dejar Papá Noel
+  const here=KEYS.filter(k=>S.side[k]===left);
+  if(here.includes("reno")&&here.includes("zan"))return "¡El reno se ha comido las zanahorias! Los has dejado solos.";
+  if(here.includes("reno")&&here.includes("duende"))return "¡El duende le ha gastado bromas al reno y se han enfadado! Los has dejado solos.";
+  return null;
+}
+function cross(){
+  if(S.over)return;
+  hist.push(JSON.stringify(S));
+  S.boat=S.boat==="L"?"R":"L";S.moves++;
+  const d=danger();
+  if(d){S.over=true;say(d+" Pulsa «Deshacer» para probar otra vez.","bad")}
+  else if(KEYS.every(k=>S.side[k]==="R")){S.over=true;say("¡Lo has conseguido en "+S.moves+" viajes! Todos han cruzado sin problemas.","good")}
+  else say("Han cruzado sin problemas. Baja o sube lo que quieras y vuelve a cruzar.");
+  render();
+}
+document.getElementById("go").onclick=cross;
+document.getElementById("undo").onclick=()=>{if(hist.length){S=JSON.parse(hist.pop());say("Has vuelto un paso atrás.");render()}};
+document.getElementById("reset").onclick=init;
+init();
+</script>
+</body>
+</html>
